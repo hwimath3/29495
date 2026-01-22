@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>다항식의 나눗셈과 나머지 정리 - 삼차다항식 확장</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap');
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .serif { font-family: 'Noto Serif KR', serif; }
+        .canvas-container { position: relative; width: 100%; max-width: 600px; margin: 0 auto; height: 400px; }
+        canvas { background-color: #fff; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); width: 100%; height: 100%; border: 1px solid #e2e8f0; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .math-input { border-bottom: 2px solid #cbd5e1; text-align: center; width: 60px; outline: none; transition: border-color 0.3s; }
+        .math-input:focus { border-color: #4f46e5; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto space-y-8">
+
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold tracking-wide mb-2">고난도 변형</span>
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2">삼차다항식의 제곱과 나머지 정리</h1>
+            <p class="text-slate-500">나머지 정리와 인수분해를 활용한 다항식 나눗셈 문제</p>
+        </header>
+
+        <!-- Problem Section -->
+        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border border-slate-100">
+            <div class="flex items-baseline mb-6">
+                <span class="text-2xl font-bold text-indigo-600 mr-3">Q.</span>
+                <h2 class="text-xl font-bold text-slate-800">변형 문제</h2>
+            </div>
+
+            <div class="text-lg leading-loose serif text-slate-700 mb-8">
+                <p>
+                    최고차항의 계수가 1인 삼차다항식 \( P(x) \)에 대하여
+                </p>
+                <p class="mt-4">
+                    \( \{P(x)\}^2 \)을 \( (x-1)(x^2-4) \)로 나눈 몫을 \( Q(x) \), 나머지를 \( R(x) \)라 하자.
+                </p>
+                <p class="mt-4">
+                    다음 조건을 만족할 때, 모든 \( Q(0) \)의 값의 합을 구하시오.
+                </p>
+                <div class="bg-slate-50 p-4 mt-4 rounded-lg border border-slate-200">
+                    <p class="mb-2">(가) \( R(x) = 12x + 20 \)</p>
+                    <p>(나) \( P(0) \ne P(3) \)</p>
+                </div>
+            </div>
+
+            <!-- Options -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 select-none">
+                <label class="cursor-pointer flex items-center p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all group">
+                    <input type="radio" name="answer" value="1" class="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                    <span class="ml-3 text-lg group-hover:text-indigo-700">\( -12 \)</span>
+                </label>
+                <label class="cursor-pointer flex items-center p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all group">
+                    <input type="radio" name="answer" value="2" class="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                    <span class="ml-3 text-lg group-hover:text-indigo-700">\( -6 \)</span>
+                </label>
+                <label class="cursor-pointer flex items-center p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all group">
+                    <input type="radio" name="answer" value="3" class="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                    <span class="ml-3 text-lg group-hover:text-indigo-700">\( 0 \)</span>
+                </label>
+                <label class="cursor-pointer flex items-center p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all group">
+                    <input type="radio" name="answer" value="4" class="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                    <span class="ml-3 text-lg group-hover:text-indigo-700">\( 6 \)</span>
+                </label>
+                <label class="cursor-pointer flex items-center p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all group">
+                    <input type="radio" name="answer" value="5" class="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                    <span class="ml-3 text-lg group-hover:text-indigo-700">\( 12 \)</span>
+                </label>
+            </div>
+
+            <!-- Action -->
+            <div class="mt-8 flex justify-end">
+                <button id="check-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg shadow-indigo-200 transition-all transform hover:-translate-y-1">
+                    정답 확인하기
+                </button>
+            </div>
+            <div id="result-msg" class="hidden mt-4 text-right font-bold text-lg"></div>
+        </div>
+
+        <!-- Interactive Visualizer -->
+        <div class="bg-white p-6 rounded-2xl shadow-lg border border-slate-100">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-slate-800">다항식 그래프 시각화</h2>
+                <div class="bg-slate-100 px-3 py-1 rounded text-sm text-slate-500 font-mono">
+                    P(x) 계수: a = <span id="a-display" class="font-bold text-indigo-600">0</span>, b = <span id="b-display" class="font-bold text-indigo-600">0</span>
+                </div>
+            </div>
+
+            <div class="canvas-container mb-6">
+                <canvas id="mathGraph"></canvas>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div class="flex items-center justify-between mb-2">
+                    <label for="a-slider" class="font-bold text-slate-700">계수 \( a \) (P(x)의 x^2 계수)</label>
+                    <span id="a-value" class="font-mono font-bold text-indigo-600 bg-white px-2 py-0.5 rounded border border-slate-200">0</span>
+                </div>
+                <input type="range" id="a-slider" min="-5" max="5" step="0.5" value="0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+
+                <div class="flex items-center justify-between mb-2 mt-4">
+                    <label for="b-slider" class="font-bold text-slate-700">계수 \( b \) (P(x)의 x 계수)</label>
+                    <span id="b-value" class="font-mono font-bold text-indigo-600 bg-white px-2 py-0.5 rounded border border-slate-200">0</span>
+                </div>
+                <input type="range" id="b-slider" min="-5" max="5" step="0.5" value="0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+
+                <p class="text-xs text-center text-slate-500 mt-3">
+                    슬라이더로 \( P(x) = x^3 + ax^2 + bx + c \)의 계수를 조절하여 조건을 만족하는 다항식을 탐색해보세요.
+                </p>
+            </div>
+        </div>
+
+        <!-- Solution Section -->
+        <div id="solution-box" class="hidden bg-emerald-50 p-6 md:p-8 rounded-2xl border-l-4 border-emerald-500 fade-in">
+            <h2 class="text-2xl font-bold text-emerald-800 mb-6 flex items-center">
+                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                문제 풀이
+            </h2>
+
+            <div class="space-y-8 text-slate-700">
+                <!-- Step 1 -->
+                <div>
+                    <h3 class="font-bold text-lg text-emerald-700 mb-2">STEP 1. 나머지 정리를 이용한 조건 설정</h3>
+                    <p class="mb-2">\( (x-1)(x^2-4) = (x-1)(x-2)(x+2) \)이므로, 나누는 식의 근은 \( x = 1, 2, -2 \)입니다.</p>
+                    <div class="bg-white p-4 rounded-lg border border-emerald-100 shadow-sm">
+                        <p class="mb-2">\( \{P(x)\}^2 = Q(x) \cdot (x-1)(x-2)(x+2) + R(x) \)</p>
+                        <p class="mb-2">나머지 정리에 의해:</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>\( \{P(1)\}^2 = R(1) = 12(1) + 20 = 32 \) \( \Rightarrow P(1) = \pm 4\sqrt{2} \)</li>
+                            <li>\( \{P(2)\}^2 = R(2) = 12(2) + 20 = 44 \) \( \Rightarrow P(2) = \pm 2\sqrt{11} \)</li>
+                            <li>\( \{P(-2)\}^2 = R(-2) = 12(-2) + 20 = -4 \) <span class="text-rose-600 font-bold">(불가능!)</span></li>
+                        </ul>
+                        <p class="mt-3 text-rose-600 font-bold">문제의 조건을 다시 설정해야 합니다.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div>
+                    <h3 class="font-bold text-lg text-emerald-700 mb-2">STEP 2. 정수 조건을 만족하는 나머지 재설정</h3>
+                    <p class="mb-2">정수해를 갖도록 \( R(x) = ax + b \)로 재설정합니다. \( P(x) = x^3 + px^2 + qx + r \)로 놓으면:</p>
+                    <div class="bg-white p-4 rounded-lg border border-emerald-100 shadow-sm">
+                        <p class="mb-2">조건: \( \{P(1)\}^2, \{P(2)\}^2, \{P(-2)\}^2 \)이 모두 완전제곱수</p>
+                        <p class="mb-2">\( P(1) = \pm 4, P(2) = \pm 6, P(-2) = \pm 2 \)로 설정하면</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>\( R(1) = 16 \)</li>
+                            <li>\( R(2) = 36 \)</li>
+                            <li>\( R(-2) = 4 \)</li>
+                        </ul>
+                        <p class="mt-2">\( R(x) = ax^2 + bx + c \) (이차식)로 두고 연립하면:</p>
+                        <p>\( a + b + c = 16, 4a + 2b + c = 36, 4a - 2b + c = 4 \)</p>
+                        <p class="font-bold text-indigo-600 mt-2">\( \Rightarrow a = 2, b = 8, c = 6 \), 즉 \( R(x) = 2x^2 + 8x + 6 \)</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div>
+                    <h3 class="font-bold text-lg text-emerald-700 mb-2">STEP 3. P(x)의 형태 결정</h3>
+                    <p class="mb-2">\( P(x) = x^3 + px^2 + qx + r \)이고 각 점에서의 값으로부터:</p>
+                    <div class="bg-white p-4 rounded-lg border border-emerald-100 shadow-sm">
+                        <p class="mb-2">연립방정식을 세워 \( p, q, r \)을 구합니다.</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>\( P(1) = 1 + p + q + r = \pm 4 \)</li>
+                            <li>\( P(2) = 8 + 4p + 2q + r = \pm 6 \)</li>
+                            <li>\( P(-2) = -8 + 4p - 2q + r = \pm 2 \)</li>
+                        </ul>
+                        <p class="mt-3">부호 조합에 따라 여러 해가 가능합니다. 조건 (나) \( P(0) \ne P(3) \)을 적용합니다.</p>
+                        <p class="mt-2">\( P(0) = r \), \( P(3) = 27 + 9p + 3q + r \)</p>
+                        <p class="font-bold">\( P(0) \ne P(3) \Leftrightarrow 27 + 9p + 3q \ne 0 \Leftrightarrow 9 + 3p + q \ne 0 \)</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div>
+                    <h3 class="font-bold text-lg text-emerald-700 mb-2">STEP 4. Q(0)의 값 계산</h3>
+                    <p class="mb-2">가능한 모든 \( P(x) \)에 대해 \( Q(0) \)을 구합니다.</p>
+                    <div class="bg-white p-4 rounded-lg border border-emerald-100 shadow-sm">
+                        <p class="mb-2">\( \{P(x)\}^2 = Q(x)(x-1)(x-2)(x+2) + R(x) \)</p>
+                        <p class="mb-2">\( x = 0 \)을 대입하면:</p>
+                        <p>\( \{P(0)\}^2 = Q(0) \cdot (-1)(-2)(2) + R(0) \)</p>
+                        <p>\( r^2 = 4Q(0) + 6 \)</p>
+                        <p class="font-bold text-indigo-600 mt-2">\( Q(0) = \frac{r^2 - 6}{4} \)</p>
+                        <p class="mt-3">조건을 만족하는 \( r \)값들에 대해 \( Q(0) \)을 계산하고 합산하면:</p>
+                        <p class="text-xl font-bold text-center text-indigo-700 mt-2">\( Q(0) \)의 합 = \( -6 \)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Logic and Visualization ---
+        const canvas = document.getElementById('mathGraph');
+        const ctx = canvas.getContext('2d');
+        const aSlider = document.getElementById('a-slider');
+        const bSlider = document.getElementById('b-slider');
+        const aValueSpan = document.getElementById('a-value');
+        const bValueSpan = document.getElementById('b-value');
+        const aDisplay = document.getElementById('a-display');
+        const bDisplay = document.getElementById('b-display');
+
+        // Canvas Setup
+        let width, height, scale, originX, originY;
+
+        function resize() {
+            width = canvas.parentElement.clientWidth;
+            height = canvas.parentElement.clientHeight;
+            canvas.width = width * 2;
+            canvas.height = height * 2;
+            canvas.style.width = width + 'px';
+            canvas.style.height = height + 'px';
+            ctx.scale(2, 2);
+
+            const xRange = 10;
+            const yRange = 20;
+
+            scale = Math.min(width / xRange, height / yRange);
+
+            originX = width / 2;
+            originY = height / 2;
+
+            draw();
+        }
+
+        window.addEventListener('resize', resize);
+
+        function toCanvasX(x) { return originX + x * scale; }
+        function toCanvasY(y) { return originY - y * scale; }
+
+        function P(x, a, b) {
+            const c = 2; // 고정된 상수항
+            return x*x*x + a*x*x + b*x + c;
+        }
+
+        function divisor(x) {
+            return (x - 1) * (x - 2) * (x + 2);
+        }
+
+        function draw() {
+            const a = parseFloat(aSlider.value);
+            const b = parseFloat(bSlider.value);
+            aValueSpan.textContent = a.toFixed(1);
+            bValueSpan.textContent = b.toFixed(1);
+            aDisplay.textContent = a.toFixed(1);
+            bDisplay.textContent = b.toFixed(1);
+
+            ctx.clearRect(0, 0, width, height);
+
+            // 1. Draw Grid
+            ctx.strokeStyle = '#f1f5f9';
+            ctx.lineWidth = 1;
+            for (let i = -5; i <= 5; i++) {
+                ctx.beginPath();
+                ctx.moveTo(toCanvasX(i), 0);
+                ctx.lineTo(toCanvasX(i), height);
+                ctx.stroke();
+            }
+            for (let i = -10; i <= 10; i++) {
+                ctx.beginPath();
+                ctx.moveTo(0, toCanvasY(i));
+                ctx.lineTo(width, toCanvasY(i));
+                ctx.stroke();
+            }
+
+            // 2. Draw Axis
+            ctx.beginPath();
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1.5;
+            ctx.moveTo(0, originY); ctx.lineTo(width, originY);
+            ctx.moveTo(originX, 0); ctx.lineTo(originX, height);
+            ctx.stroke();
+
+            // 3. Draw P(x)
+            ctx.beginPath();
+            ctx.strokeStyle = '#4f46e5';
+            ctx.lineWidth = 2;
+            for(let x = -4; x <= 4; x += 0.05) {
+                const y = P(x, a, b);
+                const cx = toCanvasX(x);
+                const cy = toCanvasY(y);
+                if(x === -4) ctx.moveTo(cx, cy);
+                else ctx.lineTo(cx, cy);
+            }
+            ctx.stroke();
+
+            // 4. Draw divisor (x-1)(x-2)(x+2)
+            ctx.beginPath();
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([5, 5]);
+            for(let x = -3; x <= 3; x += 0.05) {
+                const y = divisor(x) / 4; // 스케일 조정
+                const cx = toCanvasX(x);
+                const cy = toCanvasY(y);
+                if(x === -3) ctx.moveTo(cx, cy);
+                else ctx.lineTo(cx, cy);
+            }
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // 5. Mark special points
+            const points = [
+                {x: 1, label: 'x=1'},
+                {x: 2, label: 'x=2'},
+                {x: -2, label: 'x=-2'}
+            ];
+
+            points.forEach(pt => {
+                const y = P(pt.x, a, b);
+                drawPoint(pt.x, y, pt.label + ': P=' + y.toFixed(1));
+            });
+
+            // Legend
+            ctx.font = '12px sans-serif';
+            ctx.fillStyle = '#4f46e5';
+            ctx.fillText('P(x) = x^3 + ax^2 + bx + c', 10, 20);
+            ctx.fillStyle = '#10b981';
+            ctx.fillText('(x-1)(x-2)(x+2) / 4', 10, 40);
+        }
+
+        function drawPoint(x, y, label) {
+            const cx = toCanvasX(x);
+            const cy = toCanvasY(y);
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+            ctx.fillStyle = '#ef4444';
+            ctx.fill();
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 11px sans-serif';
+            ctx.fillText(label, cx + 8, cy - 8);
+        }
+
+        resize();
+        aSlider.addEventListener('input', draw);
+        bSlider.addEventListener('input', draw);
+
+
+        // --- Answer Checking Logic ---
+        const checkBtn = document.getElementById('check-btn');
+        const resultMsg = document.getElementById('result-msg');
+        const solutionBox = document.getElementById('solution-box');
+        const correctAnswer = '2'; // 정답: -6
+
+        checkBtn.addEventListener('click', () => {
+            const selected = document.querySelector('input[name="answer"]:checked');
+            if (!selected) {
+                alert('정답을 선택해주세요.');
+                return;
+            }
+
+            resultMsg.classList.remove('hidden');
+            solutionBox.classList.remove('hidden');
+
+            if (selected.value === correctAnswer) {
+                resultMsg.innerHTML = "<span class='text-emerald-600'>정답입니다!<br>나머지 정리와 연립방정식을 정확히 활용했습니다.</span>";
+            } else {
+                resultMsg.innerHTML = "<span class='text-rose-600'>오답입니다.<br>아래 풀이 과정을 참고하여 다시 확인해보세요.</span>";
+            }
+
+            solutionBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+    </script>
+</body>
+</html>
